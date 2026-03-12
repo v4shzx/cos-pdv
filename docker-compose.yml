@@ -1,0 +1,13 @@
+services:
+  pdv:
+    build: 
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: pdv-app
+    ports:
+      - "5173:5173"
+      - "3001:3001"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: always

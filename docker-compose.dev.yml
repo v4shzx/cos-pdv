@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: pdv-app-dev
+    ports:
+      - "5173:5173" # Puerto por defecto de Vite
+    volumes:
+      - .:/app
+      - /app/node_modules # Evitar que node_modules del host sobrescriba el del contenedor
+    command: npm run dev
+    # depends_on:
+    #   - api # Descomentar si la app frontend necesita la API para arrancar
